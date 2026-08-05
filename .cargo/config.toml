@@ -1,5 +1,5 @@
 [build]
-target-dir = "G:/Test/CTR V2 Rust/target"
+target-dir = "target"
 
 [net]
 retry = 3
