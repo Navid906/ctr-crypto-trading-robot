@@ -1,0 +1,58 @@
+# CTR — Crypto Trading Robot Configuration
+# ============================================================
+
+app_name = "ctr"
+environment = "dev"
+log_level = "info"
+database_url = "postgres://localhost/ctr"
+redis_url = "redis://localhost:6379"
+nats_url = "nats://localhost:4222"
+dashboard_bind = "127.0.0.1:8080"
+
+# ── Risk Engine (ABSOLUTE AUTHORITY) ────────────────────────
+[risk]
+max_daily_loss = 0.05        # 5% max daily loss
+max_drawdown = 0.10          # 10% max drawdown from peak
+max_leverage = 3.0           # 3x max leverage
+max_position_size = 0.20     # 20% of equity per symbol
+max_exposure = 0.50          # 50% total exposure
+max_volatility = 1.5         # pause if annualized vol > 150%
+max_spread = 0.005           # pause if spread > 0.5% of mid
+min_volume_24h = 1000000.0   # min $1M 24h volume
+max_funding_rate = 0.001     # pause if funding > 0.1%
+news_pause_enabled = true
+kill_switch_armed = false
+
+# ── Exchange: Binance (Testnet) ─────────────────────────────
+[exchanges.binance]
+name = "binance"
+enabled = true
+testnet = true
+rest_url = "https://testnet.binancefuture.com"
+ws_url = "wss://stream.binance.com:9443"
+api_key = ""        # Set via env: CTR__EXCHANGES__BINANCE__API_KEY
+api_secret = ""     # Set via env: CTR__EXCHANGES__BINANCE__API_SECRET
+symbols = ["BTCUSDT", "ETHUSDT"]
+
+# ── Exchange: Bybit (Testnet) ───────────────────────────────
+[exchanges.bybit]
+name = "bybit"
+enabled = false
+testnet = true
+rest_url = "https://api-testnet.bybit.com"
+ws_url = "wss://stream-testnet.bybit.com"
+api_key = ""
+api_secret = ""
+symbols = ["BTCUSDT", "ETHUSDT"]
+
+# ── Exchange: OKX (Demo) ────────────────────────────────────
+[exchanges.okx]
+name = "okx"
+enabled = false
+testnet = true
+rest_url = "https://www.okx.com"
+ws_url = "wss://ws.okx.com:8443"
+api_key = ""
+api_secret = ""
+api_passphrase = ""
+symbols = ["BTC-USDT-SWAP", "ETH-USDT-SWAP"]
