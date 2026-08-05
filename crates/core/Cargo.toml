@@ -1,0 +1,26 @@
+[package]
+name = "ctr-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Core domain types, identifiers, and primitives for the CTR trading platform"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+time.workspace = true
+rust_decimal.workspace = true
+num-traits.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+test-case.workspace = true
+proptest.workspace = true
+rust_decimal_macros.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

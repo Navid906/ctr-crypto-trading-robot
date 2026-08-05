@@ -1,0 +1,19 @@
+[package]
+name = "ctr-scheduler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CTR task scheduler"
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+ctr-core.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,243 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/config",
+    "crates/telemetry",
+    "crates/market-data",
+    "crates/indicators",
+    "crates/risk",
+    "crates/execution",
+    "crates/portfolio",
+    "crates/strategy",
+    "crates/backtesting",
+    "crates/exchange-common",
+    "crates/exchange-binance",
+    "crates/exchange-bybit",
+    "crates/exchange-okx",
+    "crates/storage",
+    "crates/memory",
+    "crates/scheduler",
+    "crates/ai",
+    "crates/cli",
+    "crates/dashboard-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["CTR Team"]
+repository = "https://github.com/ctr-crypto-trading-robot/ctr"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "warn"
+print_stderr = "warn"
+cast_precision_loss = "warn"
+cast_sign_loss = "warn"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+
+[workspace.dependencies]
+# Internal crates
+ctr-core = { path = "crates/core" }
+ctr-config = { path = "crates/config" }
+ctr-telemetry = { path = "crates/telemetry" }
+ctr-market-data = { path = "crates/market-data" }
+ctr-indicators = { path = "crates/indicators" }
+ctr-risk = { path = "crates/risk" }
+ctr-execution = { path = "crates/execution" }
+ctr-portfolio = { path = "crates/portfolio" }
+ctr-strategy = { path = "crates/strategy" }
+ctr-backtesting = { path = "crates/backtesting" }
+ctr-exchange-common = { path = "crates/exchange-common" }
+ctr-exchange-binance = { path = "crates/exchange-binance" }
+ctr-exchange-bybit = { path = "crates/exchange-bybit" }
+ctr-exchange-okx = { path = "crates/exchange-okx" }
+ctr-storage = { path = "crates/storage" }
+ctr-memory = { path = "crates/memory" }
+ctr-scheduler = { path = "crates/scheduler" }
+ctr-ai = { path = "crates/ai" }
+ctr-cli = { path = "crates/cli" }
+ctr-dashboard-api = { path = "crates/dashboard-api" }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tokio-stream = "0.1"
+futures = "0.3"
+futures-util = "0.3"
+async-trait = "0.1"
+async-stream = "0.3"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Logging / tracing / observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter", "fmt"] }
+tracing-appender = "0.2"
+opentelemetry = "0.25"
+opentelemetry_sdk = { version = "0.25", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.25", features = ["grpc-tonic"] }
+prometheus = "0.13"
+metrics = "0.24"
+metrics-exporter-prometheus = "0.16"
+
+# Time
+time = { version = "0.3", features = ["serde", "serde-well-known", "macros"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# HTTP / WebSocket
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "gzip", "brotli", "deflate", "stream"] }
+tokio-tungstenite = "0.24"
+tungstenite = "0.24"
+url = "2"
+
+# Database / cache / messaging
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "sqlite", "chrono", "json", "uuid", "migrate", "macros"] }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+async-nats = "0.37"
+
+# Crypto / security
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+uuid = { version = "1", features = ["v4", "serde"] }
+zeroize = { version = "1", features = ["derive"] }
+aes-gcm = "0.10"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+
+# Numeric
+rust_decimal = { version = "1", features = ["serde", "maths"] }
+rust_decimal_macros = "1"
+num-traits = "0.2"
+num-integer = "0.1"
+wide = "0.7"
+
+# Concurrency
+dashmap = "6"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+arc-swap = "1"
+once_cell = "1"
+
+# Utilities
+itertools = "0.13"
+indexmap = { version = "2", features = ["serde"] }
+smallvec = "1"
+bytes = "1"
+bitflags = "2"
+lru = "0.12"
+fnv = "1"
+ahash = "0.8"
+notify = "7"
+rayon = "1"
+
+# Testing
+proptest = "1"
+criterion = { version = "0.5", features = ["async_tokio", "html_reports"] }
+test-case = "3"
+tempfile = "3"
+tokio-test = "0.4"
+rstest = "0.22"
+wiremock = "0.6"
+fake = { version = "2", features = ["derive"] }
+quickcheck = "1"
+quickcheck_macros = "1"
+
+# CLI
+clap = { version = "4", features = ["derive", "env", "wrap_help"] }
+clap-verbosity-flag = "2"
+
+# Dashboard API
+axum = { version = "0.7", features = ["json", "ws", "macros"] }
+tower = { version = "0.5", features = ["util", "timeout", "limit", "load-shed"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "compression-gzip", "request-id", "timeout", "limit"] }
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+schemars = "0.8"
+utoipa = { version = "4", features = ["axum_extras"] }
+utoipa-swagger-ui = { version = "7", features = ["axum"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+debug = 1
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 2
+
+[package]
+name = "ctr"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CTR — Crypto Trading Robot"
+
+[[bin]]
+name = "ctr"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+ctr-core.workspace = true
+ctr-config.workspace = true
+ctr-telemetry.workspace = true
+ctr-risk.workspace = true
+ctr-execution.workspace = true
+ctr-portfolio.workspace = true
+ctr-strategy.workspace = true
+ctr-backtesting.workspace = true
+ctr-market-data.workspace = true
+ctr-indicators.workspace = true
+ctr-exchange-common.workspace = true
+ctr-exchange-binance.workspace = true
+ctr-exchange-bybit.workspace = true
+ctr-exchange-okx.workspace = true
+ctr-storage.workspace = true
+ctr-memory.workspace = true
+ctr-scheduler.workspace = true
+ctr-ai.workspace = true
+ctr-cli.workspace = true
+ctr-dashboard-api.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,23 @@
+[package]
+name = "ctr-indicators"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CTR technical indicators"
+
+[dependencies]
+rust_decimal.workspace = true
+num-traits.workspace = true
+num-integer.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+ctr-core.workspace = true
+smallvec.workspace = true
+
+[dev-dependencies]
+rust_decimal_macros.workspace = true
+
+[lints]
+workspace = true

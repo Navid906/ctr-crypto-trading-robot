@@ -1,0 +1,39 @@
+[package]
+name = "ctr-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CTR command-line interface"
+
+[dependencies]
+tokio.workspace = true
+clap.workspace = true
+clap-verbosity-flag.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+ctr-core.workspace = true
+ctr-config.workspace = true
+ctr-telemetry.workspace = true
+ctr-risk.workspace = true
+ctr-execution.workspace = true
+ctr-portfolio.workspace = true
+ctr-strategy.workspace = true
+ctr-backtesting.workspace = true
+ctr-market-data.workspace = true
+ctr-indicators.workspace = true
+ctr-exchange-common.workspace = true
+ctr-exchange-binance.workspace = true
+ctr-exchange-bybit.workspace = true
+ctr-exchange-okx.workspace = true
+ctr-storage.workspace = true
+ctr-memory.workspace = true
+ctr-scheduler.workspace = true
+ctr-ai.workspace = true
+ctr-dashboard-api.workspace = true
+
+[lints]
+workspace = true

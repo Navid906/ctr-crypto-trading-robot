@@ -1,0 +1,8 @@
+[build]
+target-dir = "G:/Test/CTR V2 Rust/target"
+
+[net]
+retry = 3
+
+[term]
+progress.when = "auto"

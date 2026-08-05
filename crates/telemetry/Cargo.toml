@@ -1,0 +1,25 @@
+[package]
+name = "ctr-telemetry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CTR telemetry crate"
+
+[dependencies]
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+ctr-core.workspace = true
+metrics.workspace = true
+metrics-exporter-prometheus.workspace = true
+prometheus.workspace = true
+anyhow.workspace = true
+
+[lints]
+workspace = true
